@@ -1,0 +1,67 @@
+# Deploy this static site to GitHub Pages.
+#
+# This file does nothing in the Flutter app repository. It is meant for a
+# separate repository whose root is the contents of the website folder.
+#
+# Setup (once):
+#   1. Copy everything in this folder to the root of a new public GitHub repo.
+#   2. Move this file to .github/workflows/pages.yml in that repo.
+#   3. Push the default branch (this workflow listens to `main`).
+#   4. In the repo: Settings → Pages → Build and deployment → Source: GitHub Actions.
+#   5. Under Custom domain, enter the domain from site.config.js and CNAME
+#      (legendsee.com) and save. With a GitHub Actions workflow, GitHub reads
+#      the custom domain from that setting. The CNAME file is still included
+#      so a branch-based Pages source would publish the same host.
+#   6. Point DNS at GitHub Pages. See README.md in this folder.
+#
+# The published site omits this file and README.md. Change `main` below if
+# the standalone repository uses another default branch.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '_site' \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'README.md' \
+            --exclude '.github-pages-workflow.yml' \
+            ./ _site/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
