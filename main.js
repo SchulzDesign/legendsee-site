@@ -2,14 +2,23 @@
   var site = window.SITE || {};
   var brand = site.brand || "Legendsee";
   var domain = site.domain || "legendsee.com";
+  var brandKey = brand.toLowerCase() === "legasee" ? "legasee" : "legendsee";
   var joinedKey = "legendsee.waitlist.joined";
   var loadedAt = Date.now();
+
+  document.documentElement.setAttribute("data-brand", brandKey);
 
   document.querySelectorAll("[data-site='brand']").forEach(function (node) {
     node.textContent = brand;
   });
   document.querySelectorAll("[data-site='domain']").forEach(function (node) {
     node.textContent = domain;
+  });
+  document.querySelectorAll("a.wordmark").forEach(function (node) {
+    node.setAttribute("aria-label", brand);
+  });
+  document.querySelectorAll("[data-lockup]").forEach(function (node) {
+    node.hidden = node.getAttribute("data-lockup") !== brandKey;
   });
 
   var title = brand + " — A private family archive";
@@ -23,6 +32,10 @@
   setMeta("property", "og:title", title);
   setMeta("property", "og:description", brand + " is a private home for a family’s voices, videos, and tree.");
   setMeta("property", "og:url", url);
+
+  var ogImage = "https://" + domain + "/brand/og-image-" + brandKey + ".png";
+  setMeta("property", "og:image", ogImage);
+  setMeta("name", "twitter:image", ogImage);
 
   var canonical = document.querySelector("link[rel='canonical']");
   if (canonical) canonical.setAttribute("href", url);

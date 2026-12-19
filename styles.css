@@ -1,20 +1,22 @@
 /* Colors come from site.config.js. These fallbacks match that file
-   so the page still has the sage-and-paper palette if the script is blocked. */
+   so the page still has the Forest & Cream palette if the script is blocked.
+   Source of truth: Figma Design Exploration bvzCo56MinnTHn52Pl90E2. */
 
 :root {
-  --paper: #f6f1e7;
-  --paper-raised: #fffcf7;
-  --ink: #1e2a22;
-  --mute: #5c675f;
-  --line: #e2d9cb;
-  --sage-50: #eef3ec;
-  --sage-100: #dce6d6;
-  --sage-300: #a9c0a0;
-  --sage-500: #6e8f68;
-  --sage-700: #3f5c3c;
-  --sage-900: #243528;
-  --clay: #c46a45;
-  --danger: #9b3d3d;
+  --paper: #fefae0; /* color/surface/canvas → neutral/50 / ob/cream */
+  --paper-raised: #fffdf7; /* color/surface/raised → neutral/0 */
+  --ink: #1e1c18; /* color/text/primary → neutral/950 */
+  --mute: #635b4b; /* color/text/muted → neutral/700 */
+  --line: #d8ceb0; /* color/border/warm → neutral/150 */
+  --line-control: #8f8775; /* color/border/control → neutral/500 */
+  --sage-50: #f5f8ed; /* theme/accent-faint → olive/50 */
+  --sage-100: #d9e2c1; /* color/action/selected-bg → olive/100 */
+  --sage-300: #a6b186; /* color/nav/indicator → olive/300 */
+  --sage-500: #768350; /* olive/500 */
+  --sage-700: #606c38; /* color/action/primary → olive/600 / ob/olive */
+  --sage-900: #283618; /* color/action/forest → forest/700 / ob/forest */
+  --clay: #cc5e39; /* clay/500 */
+  --danger: #993000; /* color/status/error/text → clay/700 */
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --wrap: 70rem;
   --radius: 14px;
@@ -85,6 +87,18 @@ body {
 
 html:not(.site-ready) [data-site] {
   visibility: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 ::selection {
@@ -178,23 +192,43 @@ a {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 0.55rem;
   color: var(--sage-900);
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 560;
-  letter-spacing: -0.03em;
   text-decoration: none;
-  font-variation-settings: "opsz" 36, "SOFT" 40, "WONK" 0;
+  /* >= 0.25x mark width of breathing room beside the lockup */
+  padding-block: 0.4rem;
+  padding-inline-end: 0.75rem;
 }
 
-.mark {
+.lockup {
+  display: block;
   flex: none;
-  color: var(--sage-900);
+  width: auto;
+  height: auto;
+  color: inherit;
 }
 
-.mark .clay {
-  fill: var(--clay);
+.wordmark .lockup {
+  height: 34px;
+  min-height: 24px;
+}
+
+.wordmark .lockup-legendsee {
+  width: calc(34px * 288 / 56);
+}
+
+.wordmark .lockup-legasee {
+  width: calc(34px * 234 / 56);
+}
+
+.lockup-legasee,
+.lockup[hidden],
+html[data-brand="legasee"] .lockup-legendsee {
+  display: none;
+}
+
+html[data-brand="legasee"] .lockup-legasee,
+html[data-brand="legasee"] .lockup-legasee[hidden] {
+  display: block;
 }
 
 .nav {
@@ -362,7 +396,7 @@ h3 {
   background: var(--paper-raised);
   border: 1px solid var(--line);
   border-radius: 24px;
-  box-shadow: 0 22px 48px rgba(36, 53, 40, 0.08);
+  box-shadow: 0 22px 48px rgba(40, 54, 24, 0.08);
 }
 
 .keepsake-canopy {
@@ -459,7 +493,7 @@ h3 {
   width: 100%;
   min-height: 48px;
   padding: 0.7rem 0.9rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius);
   background: var(--paper-raised);
   color: var(--ink);
@@ -609,7 +643,24 @@ h3 {
 }
 
 .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--ink);
+}
+
+.footer-brand .lockup {
+  height: 25px;
+  min-height: 24px;
+  color: var(--sage-900);
+}
+
+.footer-brand .lockup-legendsee {
+  width: calc(25px * 288 / 56);
+}
+
+.footer-brand .lockup-legasee {
+  width: calc(25px * 234 / 56);
 }
 
 .footer-dot {
@@ -620,6 +671,18 @@ h3 {
 @media (max-width: 719px) {
   .nav a.nav-quiet {
     display: none;
+  }
+
+  .wordmark .lockup {
+    height: 28px;
+  }
+
+  .wordmark .lockup-legendsee {
+    width: calc(28px * 288 / 56);
+  }
+
+  .wordmark .lockup-legasee {
+    width: calc(28px * 234 / 56);
   }
 }
 

@@ -14,13 +14,13 @@ Then visit http://127.0.0.1:8765. Use a local server rather than opening the fil
 
 Edit `site.config.js`. That file is what the page applies.
 
-- `brand` is the name on the page. It is `"Legendsee"` today. The product name to switch to is `"Legasee"`.
+- `brand` is the name on the page. It is `"Legendsee"` today. The product name to switch to is `"Legasee"`. The header and footer swap the matching outlined lockup.
 - `domain` is the host in the footer, the canonical URL, and sharing tags.
-- `colors` are the CSS variables (the same sage-and-paper palette as the app).
+- `colors` are the CSS variables for the Forest & Cream palette from Figma Design Exploration `bvzCo56MinnTHn52Pl90E2`.
 - `supabaseUrl` and `supabaseKey` are the waitlist. See below.
 - `waitlistEndpoint`, when set, sends signups somewhere else instead.
 
-If you change `domain`, also change the single line in `CNAME` to the same host. `favicon.svg` is a static tab icon in the current greens; update it if you recolor the page.
+If you change `domain`, also change the single line in `CNAME` to the same host. Tab icons are `favicon.svg`, `favicon-32.png`, and `apple-touch-icon.png`. Lockups, the mark, and Open Graph images live in `brand/`.
 
 The words “Legendsee” in `index.html` are the fallback for a browser with JavaScript turned off. With JavaScript on, `site.config.js` replaces them.
 
